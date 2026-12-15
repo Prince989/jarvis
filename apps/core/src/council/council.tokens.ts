@@ -1,0 +1,1 @@
+export const COUNCIL_RUNTIME_DIR = Symbol('COUNCIL_RUNTIME_DIR');

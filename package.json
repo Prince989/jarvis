@@ -1,0 +1,16 @@
+{
+  "name": "jarvis-os",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Personal AI Company OS built around the Antigravity CLI, Docker, and ICM workspaces.",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "pnpm --filter @jarvis/shared build && pnpm -r --if-present typecheck",
+    "test": "pnpm --filter @jarvis/shared build && pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build",
+    "dev:sim": "pnpm --filter @jarvis/core dev:sim"
+  }
+}

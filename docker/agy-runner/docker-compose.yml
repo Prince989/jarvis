@@ -1,0 +1,11 @@
+services:
+  agy-runner:
+    build: .
+    stdin_open: true
+    tty: true
+    volumes:
+      - ../../.gemini-auth:/home/runner/.gemini
+      - ../../workspaces:/workspaces
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["agy", "--version"]

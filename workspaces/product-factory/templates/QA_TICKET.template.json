@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jarvis-os/product-factory/qa-ticket",
+  "title": "QA ticket",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["severity", "summary", "repro_steps", "evidence", "regression_test"],
+  "properties": {
+    "severity": {
+      "enum": ["P0", "P1", "P2"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repro_steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "request", "response_status"],
+          "properties": {
+            "kind": { "const": "http" },
+            "request": { "type": "string", "minLength": 1 },
+            "response_status": { "type": "integer" },
+            "response_body": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "screenshot_paths"],
+          "properties": {
+            "kind": { "const": "playwright" },
+            "screenshot_paths": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "console_errors": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "network_errors": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      ]
+    },
+    "regression_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "path"],
+      "properties": {
+        "required": { "const": true },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Permanent regression script. Engineering cannot edit this file."
+        }
+      }
+    }
+  }
+}

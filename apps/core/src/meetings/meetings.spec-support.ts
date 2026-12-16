@@ -21,7 +21,7 @@ import { StubAgyExecutor } from '../executor/stub-agy.executor.js';
 import { QuotaGovernorService } from '../quota/quota-governor.service.js';
 import { MeetingEventsHub } from './meeting-events.hub.js';
 import { MeetingDiskStore } from './meeting-disk.store.js';
-import { healthyMeetingSnapshots, type QuotaSnapshotProvider } from './meeting.tokens.js';
+import { healthyQuotaSnapshots, type QuotaSnapshotProvider } from '../quota/quota.tokens.js';
 import { MeetingsService } from './meetings.service.js';
 
 export const EVALUATED_AT = '2026-12-15T00:00:00.000Z';
@@ -71,7 +71,7 @@ export async function openMeeting(
     buildAlerts === undefined ? new AlertDispatcherService(adapters, fallback) : buildAlerts(adapters, fallback),
     store === undefined ? new MeetingDiskStore(dir) : store(dir),
     hub,
-    snapshots ?? (() => healthyMeetingSnapshots(EVALUATED_AT)),
+    snapshots ?? (() => healthyQuotaSnapshots(EVALUATED_AT)),
   );
   return {
     dir,

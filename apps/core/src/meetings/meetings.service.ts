@@ -19,7 +19,7 @@ import { executeMeetingTurn } from './meeting-turn.js';
 import { MeetingDiskStore } from './meeting-disk.store.js';
 import { MeetingConflictError, MeetingNotFoundError, MeetingValidationError } from './meeting.errors.js';
 import { assertSafeMeetingId } from './meeting.ids.js';
-import { QUOTA_SNAPSHOT_PROVIDER, type QuotaSnapshotProvider } from './meeting.tokens.js';
+import { QUOTA_SNAPSHOT_PROVIDER, type QuotaSnapshotProvider } from '../quota/quota.tokens.js';
 import { validateAutonomousRun, validateCreateMeeting, validateMeetingTurn } from './meeting.validate.js';
 
 @Injectable()

@@ -15,6 +15,8 @@ import {
 export function NewMeetingModal(props: {
   readonly onClose: () => void;
   readonly onCreate: (request: CreateMeetingRequest) => Promise<void>;
+  readonly serverError?: string;
+  readonly busy: boolean;
 }): ReactElement {
   const [draft, setDraft] = useState<MeetingDraft>(presetFounder());
   const [errors, setErrors] = useState<readonly string[]>([]);
@@ -77,9 +79,10 @@ export function NewMeetingModal(props: {
             {errors.map((item, index) => <li key={`${item}-${index}`} dir="auto">{item}</li>)}
           </ul>
         ) : null}
+        {props.serverError !== undefined && props.serverError !== '' ? <p className="error">{props.serverError}</p> : null}
         <div className="row">
           <button type="button" onClick={props.onClose}>Cancel</button>
-          <button type="submit" className="primary">Create meeting</button>
+          <button type="submit" className="primary" disabled={props.busy}>Create meeting</button>
         </div>
       </form>
     </div>

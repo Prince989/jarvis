@@ -1,4 +1,8 @@
+import { renderProductFactoryScript } from './simulated-pf.script.js';
+
 export function renderSimulatedOutput(taskRef: string, prompt: string): string {
+  const product = renderProductFactoryScript(taskRef, prompt);
+  if (product !== undefined) return product;
   const matched = /^meeting:[^:]+:t(\d+):([^:]+)$/.exec(taskRef);
   const turnText = matched?.[1];
   const actor = matched?.[2];

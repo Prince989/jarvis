@@ -65,7 +65,7 @@ export async function finalizeMeeting(sessionId: string): Promise<MeetingSession
   return readSession(await requestJson('POST', `${meetingPath(sessionId)}/finalize`));
 }
 
-async function requestJson(
+export async function requestJson(
   method: 'GET' | 'POST',
   path: string,
   body?: unknown,

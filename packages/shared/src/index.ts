@@ -40,6 +40,33 @@ export {
   isMeetingMode,
   isMeetingTrigger,
 } from './meeting.js';
+export {
+  PRODUCT_FACTORY_STAGES,
+  QA_LAYERS,
+  QA_MAX_DEV_CYCLES,
+  QA_TICKET_SEVERITIES,
+  isProductFactoryStage,
+  isProductFactoryTerminalStatus,
+  isQaLayer,
+  isQaTicketSeverity,
+} from './product-factory.js';
+export type {
+  CreateProductRunRequest,
+  ExecuteProductRunRequest,
+  ProductArtifactView,
+  ProductFactoryStage,
+  ProductFactoryStageModels,
+  ProductFactoryStatus,
+  ProductFactoryStreamEvent,
+  ProductRunState,
+  ProductStageArtifact,
+  QaCycleRecord,
+  QaLayer,
+  QaTicket,
+  QaTicketSeverity,
+  StartProductRunRequest,
+} from './product-factory.js';
+
 export type {
   CreateMeetingRequest,
   MeetingChairConfig,

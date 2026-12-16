@@ -4,7 +4,7 @@ import { QuotaGovernorService } from '../quota/quota-governor.service.js';
 import { MeetingEventsHub } from './meeting-events.hub.js';
 import { MeetingDiskStore } from './meeting-disk.store.js';
 import { MeetingProtocolError } from './meeting.errors.js';
-import type { QuotaSnapshotProvider } from './meeting.tokens.js';
+import type { QuotaSnapshotProvider } from '../quota/quota.tokens.js';
 
 export type QuotaGate =
   | { readonly kind: 'continue'; readonly throttled: boolean }

@@ -13,8 +13,15 @@ import { AGY_EXECUTOR } from './executor/executor.tokens.js';
 import { StubAgyExecutor } from './executor/stub-agy.executor.js';
 import { IcmService } from './icm/icm.service.js';
 import { MeetingsController } from './meetings/meetings.controller.js';
+import { MeetingsModule } from './meetings/meetings.module.js';
 import { MEETING_RUNTIME_DIR } from './meetings/meeting.tokens.js';
 import { MeetingsService } from './meetings/meetings.service.js';
+import { ProductFactoryController } from './product-factory/product-factory.controller.js';
+import { ProductFactoryModule } from './product-factory/product-factory.module.js';
+import { PRODUCT_FACTORY_RUNTIME_DIR } from './product-factory/product-factory.tokens.js';
+import { ProductFactoryService } from './product-factory/product-factory.service.js';
+import { QuotaModule } from './quota/quota.module.js';
+import { QUOTA_SNAPSHOT_PROVIDER } from './quota/quota.tokens.js';
 import { QuotaGovernorService } from './quota/quota-governor.service.js';
 
 describe('AppModule', () => {
@@ -27,7 +34,12 @@ describe('AppModule', () => {
       expect(app.get(IcmService)).toBeInstanceOf(IcmService);
       expect(app.get(CouncilService)).toBeInstanceOf(CouncilService);
       expect(app.get(MeetingsService)).toBeInstanceOf(MeetingsService);
+      expect(app.get(ProductFactoryService)).toBeInstanceOf(ProductFactoryService);
+      expect(app.get(ProductFactoryController)).toBeInstanceOf(ProductFactoryController);
       expect(app.get(MeetingsController)).toBeInstanceOf(MeetingsController);
+      const quota = app.select(QuotaModule).get(QUOTA_SNAPSHOT_PROVIDER);
+      expect(app.select(MeetingsModule).get(QUOTA_SNAPSHOT_PROVIDER)).toBe(quota);
+      expect(app.select(ProductFactoryModule).get(QUOTA_SNAPSHOT_PROVIDER)).toBe(quota);
       expect(app.get(AlertsController)).toBeInstanceOf(AlertsController);
     } finally {
       await app.close();
@@ -43,16 +55,20 @@ describe('AppModule', () => {
       const app1 = await NestFactory.createApplicationContext(AppModule, { logger: false, abortOnError: false });
       const path1: unknown = app1.get(COUNCIL_RUNTIME_DIR);
       const meeting1: unknown = app1.get(MEETING_RUNTIME_DIR);
+      const factory1: unknown = app1.get(PRODUCT_FACTORY_RUNTIME_DIR);
       await app1.close();
       process.env.WORKSPACES_DIR = second;
       const app2 = await NestFactory.createApplicationContext(AppModule, { logger: false, abortOnError: false });
       const path2: unknown = app2.get(COUNCIL_RUNTIME_DIR);
       const meeting2: unknown = app2.get(MEETING_RUNTIME_DIR);
+      const factory2: unknown = app2.get(PRODUCT_FACTORY_RUNTIME_DIR);
       await app2.close();
       expect(path1).toBe(join(resolve(first), '_runtime', 'councils'));
       expect(path2).toBe(join(resolve(second), '_runtime', 'councils'));
       expect(meeting1).toBe(join(resolve(first), '_runtime', 'meetings'));
       expect(meeting2).toBe(join(resolve(second), '_runtime', 'meetings'));
+      expect(factory1).toBe(join(resolve(first), '_runtime', 'product-factory'));
+      expect(factory2).toBe(join(resolve(second), '_runtime', 'product-factory'));
     } finally {
       if (previous === undefined) {
         delete process.env.WORKSPACES_DIR;
